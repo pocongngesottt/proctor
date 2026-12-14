@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -118,7 +119,19 @@ def main() -> int:
         output_segmentation_masks=False,
     )
 
-    reps: dict[str, int] = {code: 0 for code, _ in MOVEMENT_LABELS.values()}
+    # Continue repetition numbering from existing completed CSV files.
+    # This avoids restarting at rep01 when the program is launched again.
+    reps: dict[str, int] = {}
+    for code, name in MOVEMENT_LABELS.values():
+        pattern = re.compile(
+            rf"^{re.escape(code)}_{re.escape(name)}_rep(\d+)_.*\.csv$"
+        )
+        existing_reps = []
+        for existing_file in OUTPUT_DIR.glob(f"{code}_{name}_rep*.csv"):
+            match = pattern.match(existing_file.name)
+            if match:
+                existing_reps.append(int(match.group(1)))
+        reps[code] = max(existing_reps, default=0)
     session_handle = None
     session_writer = None
     session_path: Path | None = None
@@ -137,6 +150,7 @@ def main() -> int:
     print("Klik jendela webcam agar menerima input keyboard.")
     print("Tekan 1-5 untuk MEMULAI satu sesi baru selama 15 detik.")
     print("Setelah selesai, tekan tombol kategori lagi untuk pengulangan berikutnya.")
+    print("Nomor pengulangan dilanjutkan otomatis dari file CSV yang sudah ada.")
     print("Tekan 0 untuk membatalkan sesi yang sedang berjalan; Q/Esc untuk keluar.")
     print("Jaga posisi kamera dan pencahayaan tetap konsisten.\n")
     for key, (code, name) in MOVEMENT_LABELS.items():
