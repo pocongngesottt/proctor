@@ -50,8 +50,8 @@ Pengembangan dilakukan melalui dua pipeline yang terpisah:
 Ganti `USERNAME` dan `NAMA-REPOSITORY` dengan alamat repository GitHub milikmu.
 
 ```powershell
-git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
-cd NAMA-REPOSITORY
+git clone https://github.com/pocongngesottt/proctor.git
+cd proctor
 ```
 
 ### 2. Instalasi Face Recognition
