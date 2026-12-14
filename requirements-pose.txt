@@ -1,0 +1,3 @@
+# MediaPipe Tasks latest release available on 2026-12-14.
+# MediaPipe 1.4.0 depends on opencv-contrib-python (GUI build, not headless).
+mediapipe==1.4.0

@@ -1,0 +1,10 @@
+.venv/
+.venv-pose/
+__pycache__/
+*.pyc
+.DS_Store
+# Keep face images and embeddings out of version control.
+data/reference/*
+data/captures/*
+!data/reference/.gitkeep
+!data/captures/.gitkeep
